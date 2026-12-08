@@ -1,0 +1,17 @@
+server:
+  port: 8081
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          app-one:
+            provider: sso
+            client-id: app-one
+            client-secret: secret-one
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: openid,profile,api.read
+        provider:
+          sso:
+            issuer-uri: http://localhost:9000
